@@ -76,6 +76,17 @@ class PredictRequest(BaseModel):
 
 # ----------------- Endpoints -----------------
 
+@app.get("/api/health")
+def get_health():
+    """Lightweight health check endpoint for frontend status telemetry."""
+    return {
+        "status": "healthy",
+        "service": "CSE NewsPredict API",
+        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "events_loaded": int(len(df_events_cache)),
+        "indices_loaded": int(len(df_indices_cache)),
+    }
+
 @app.get("/api/overview")
 def get_overview():
     """Returns top-level market state, indices, dataset stats, and recent ASPI chart data."""
@@ -430,7 +441,18 @@ def download_artifact(filename: str):
 
 DIST_DIR = WORKSPACE_DIR / "frontend" / "dist"
 if DIST_DIR.exists():
-    app.mount("/", StaticFiles(directory=str(DIST_DIR), html=True), name="static_frontend")
+    assets_dir = DIST_DIR / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="static_assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str):
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+        candidate = DIST_DIR / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(DIST_DIR / "index.html")
 
 if __name__ == "__main__":
     import uvicorn
