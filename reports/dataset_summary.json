@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-24T15:56:04.100318",
-  "total_workspace_files": 39,
-  "stock_price_archive_files_count": 33,
-  "stock_price_uncompressed_mb": 163.52,
+  "timestamp": "2026-12-20T16:24:49.821206",
+  "total_workspace_files": 5,
+  "stock_price_archive_files_count": 0,
+  "stock_price_uncompressed_mb": 0.0,
   "events_summary": {
     "master_events_count": 149,
     "master_events_columns": [
