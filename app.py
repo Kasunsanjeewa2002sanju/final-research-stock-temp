@@ -8,6 +8,7 @@ Run locally with:
 import streamlit as st
 from src.v2.ui_helpers import load_registry
 
+
 st.set_page_config(
     page_title="CSE NewsPredict v2 | Quantitative Financial AI",
     page_icon="📈",
